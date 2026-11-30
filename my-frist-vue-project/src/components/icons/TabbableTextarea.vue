@@ -1,0 +1,28 @@
+<script setup>
+defineProps({
+  modelValue : String
+});
+
+let emit =  defineEmits(['update.modeValue']);
+
+function onTabPress(e) {
+  let textarea = e.target;
+
+  let val = textarea.value,
+       start = textarea.selectionStart
+       end = textarea.selectionEnd;
+
+  textarea.value = val.substring(0, start) + "\t" + val.substring(end);
+  textarea.selectionStart = textarea.selectionEnd = start + 1;
+}
+
+</script>
+
+<template>
+  <textarea
+    ref="textarea"
+    :value="modelValue"
+    @input="emit('update:modelValue', $event.target.value)"
+    @keydown.tab.prevent="onTabPress"
+  ></textarea>
+</template>
