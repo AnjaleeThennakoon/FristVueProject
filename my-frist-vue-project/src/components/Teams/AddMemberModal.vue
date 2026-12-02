@@ -1,6 +1,6 @@
 
 <script setup>
-import Modal from '@/components/Modal.vue';
+import Modal from '@/Modal.vue';
 import {ref} from 'vue';
 import { useTeamStore } from "@/stores/TeamStore.js";
 
@@ -14,7 +14,7 @@ let team = useTeamStore();
     <button
       class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
       :disabled="!team.sportsRemaining"
-      @click="$emit('add')"
+      @click="showModal = true"
     >
       Add Member ({{ team.sportsRemaining }} Spots Left)
     </button>
@@ -43,4 +43,3 @@ let team = useTeamStore();
     </Modal>
   </Teleport>
 </template>
-

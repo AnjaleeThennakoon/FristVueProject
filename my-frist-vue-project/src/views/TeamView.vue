@@ -1,20 +1,18 @@
 <script setup>
-import {onMounted, ref} from "vue";
+import {onMounted} from "vue";
 import { useTeamStore } from "@/stores/TeamStore.js";
 import TeamMember from "@/components/Teams/TeamMember.vue";
 import TeamHeader from "@/components/Teams/TeamHeader.vue";
 import TeamFooter from "@/components/Teams/TeamFooter.vue";
-import Modal from "@/Modal.vue";
 
 const team = useTeamStore();
 
 onMounted(() => team.fill());
 
-let showModal = ref(false);
 </script>
 
 <template>
-  <TeamHeader @add-member="showModal = true" :team="team" />
+  <TeamHeader :team="team" />
 
   <div class="team-content">
     <table class="team-table">
@@ -41,10 +39,6 @@ let showModal = ref(false);
 
     <TeamFooter :team="team" />
 
-    <Modal :show="showModal" @close="showModal = false">
-      Add a new team member.
-      <div>Email Address</div>
-    </Modal>
   </div>
 </template>
 

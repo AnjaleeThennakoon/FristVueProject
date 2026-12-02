@@ -20,7 +20,7 @@ defineEmits(["close"]);
         </slot>
       </div>
 
-      <footer class="modal-footer fixed inset-0">
+      <footer class="modal-footer">
         <slot name="footer">
           <button @click="$emit('close')">
             Close
