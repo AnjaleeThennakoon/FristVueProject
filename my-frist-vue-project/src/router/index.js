@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-import ContactView from '../views/ContactView.vue'
+import ContactView from "@/views/ContactView.vue";
+import TeamView from "@/views/TeamView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,6 +21,12 @@ const router = createRouter({
       name: 'contact',
       component: ContactView,
     },
+    {
+      path: '/counter',
+      name: 'counter',
+      component:TeamView,
+    },
+
 
   ],
 })

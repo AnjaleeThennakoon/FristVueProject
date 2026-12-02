@@ -1,16 +1,12 @@
-<script setup>
-</script>
 <template>
-  <div>
-    <h5> {{ quize.name }}</h5>
+  <footer>
+    <h4>Quiz Footer</h4>
 
-    <ul>
-      <li><a href="#">Get a Job</a></li>
-      <li><a href="#">Contact us</a></li>
-    </ul>
-  </div>
+    <QuizFooterLink></QuizFooterLink>
+  </footer>
 </template>
 
 <script setup>
-defineProps({quiz: object});
+import QuizFooterLink from "@/components/Quiz/QuizFooterLink.vue";
+
 </script>

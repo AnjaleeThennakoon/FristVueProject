@@ -1,13 +1,15 @@
-<template>
-  <QuizeHeader />
-
-</template>
-
 <script setup>
-
 import QuizHeader from "@/components/Quiz/QuizHeader.vue";
-import QuizHeader from "@/components/Quiz/QuizQuestion.vue";
-import QuizHeader from "@/components/Quiz/QuizFooter.vue";
+import QuizFooter from "@/components/Quiz/QuizFooter.vue";
+import QuizQuestion from "@/components/Quiz/QuizQuestion.vue";
 
-defineProps({ quiz: Object})
+let props = defineProps({ quiz: Object });
 </script>
+
+<template>
+  <div>
+    <QuizHeader :quiz="props.quiz"></QuizHeader>
+    <QuizQuestion :quiz="props.quiz"></QuizQuestion>
+    <QuizFooter :quiz="props.quiz"></QuizFooter>
+  </div>
+</template>

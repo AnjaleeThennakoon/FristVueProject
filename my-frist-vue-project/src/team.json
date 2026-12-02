@@ -1,0 +1,26 @@
+{
+  "name" : "smiley",
+  "sports" : 10,
+  "members": [
+    {
+      "name" : "john Doe",
+      "email" : "john@doe.com",
+      "status" : "Active"
+    },
+    {
+      "name" : "steven Doe",
+      "email" : "steven@doe.com",
+      "status" : "Active"
+    },
+    {
+      "name" : "rosy Doe",
+      "email" : "rosy@doe.com",
+      "status" : "Active"
+    },
+    {
+      "name" : "bob Doe",
+      "email" : "bob@doe.com",
+      "status" : "Active"
+    }
+  ]
+}
