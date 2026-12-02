@@ -1,36 +1,32 @@
 <script setup>
-const emit = defineEmits(['add-member']);
-defineProps({
-  team: {
-    type: Object,
-    required: true,
-  },
+import { useTeamStore } from '@/stores/TeamStore'
+import AddMemberModal from "@/components/Teams/AddMemberModal.vue";
 
-});
-function handleAdd() {
-  emit('add-member');
-}
+let team = useTeamStore()
 </script>
+
 <template>
-  <header class="flex justify-between mb-6">
+  <header class="flex justify-between">
+
     <div>
-      <button
-        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
-        :disabled="!team.sportsRemaining"
-        @click="handleAdd"
-      >
-        Add Member ({{ team.sportsRemaining }} Spots Left)
-      </button>
+      <AddMemberModal/>
     </div>
 
-    <div class="inline-flex items-center text-3xl relative">
-      {{ team.name }}
+    <div>
+      <div class="inline-flex items-center text-3xl relative">
 
-      <div
-        class="bg-green-400 w-5 h-5 text-xs text-white rounded-full flex justify-center items-center absolute -right-4 -top-2"
-      >
-        {{ team.sports }}
+        <img src="@/assets/smile.jpg" alt="" class="mr-2" />
+
+        <h3>{{ team.name }} Team</h3>
+
+        <div
+          class="bg-green-400 w-5 h-5 text-xs text-white rounded-full flex justify-center items-center absolute -right-4 -top-2"
+        >
+          {{ team.members.length }}
+        </div>
+
       </div>
     </div>
+
   </header>
 </template>

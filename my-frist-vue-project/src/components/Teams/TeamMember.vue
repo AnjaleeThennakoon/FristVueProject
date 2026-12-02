@@ -1,40 +1,48 @@
-<template>
-  <tr class="bg-white">
-    <td class="team-member-cell px-6 py-4 text-xl font-medium">
-      <div class="flex items-center gap-x-4">
-        <img
-          :src="'https://i.pravatar.cc/512?u=' + email"
-          alt="Profile"
-          class="profile-avatar"
-        />
-        <span>{{ name }}</span>
-      </div>
-    </td>
-    <td class="team-member-cell px-6 py-4 text-gray-500">{{ email }}</td>
-    <td class="team-member-cell px-6 py-4">
-      <button class="text-green-500 text-xl">{{ status }}</button>
-    </td>
-  </tr>
-</template>
-
 <script setup>
-defineProps({
-  name: String,
-  email: String,
-  status: String,
-})
+import Modal from "@/components/Modal.vue";
+import { ref } from "vue";
+import { useTeamStore } from "@/stores/TeamStore";
+
+let showModal = ref(false);
+let loaded = ref(false);
+
+setTimeout(() => {
+  loaded.value = true;
+}, 2000);
+  let team = useTeamStore();
+
 </script>
 
-<style scoped>
-.profile-avatar {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #d1d5db;
-  border-radius: 50%;
-  object-fit: cover;
-}
+<template>
+  <button
+    class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
+    :disabled="!team.spotsRemaining"
+    @click="showModal = true"
+  >Add Member ({{ team.spotsRemaining }} Spots Left)
+  </button>
 
-.team-member-cell {
-  border: 1px solid #d1d5db;
-}
-</style>
+  <Teleport v-if="loaded" to="#hello">
+    <Modal :show="showModal" @close="showModal = false">
+      <template #default>
+        <p>Need to add a new member to your team?</p>
+
+        <form class="mt-6">
+          <div class="flex gap-2">
+            <input
+              type="email"
+              placeholder="Email Address..."
+              class="flex-1 border rounded px-3 py-2"
+              v-model="email"
+            />
+
+            <button
+              class="bg-green-500 text-white px-4 py-2 rounded"
+            >
+              Add
+            </button>
+          </div>
+        </form>
+      </template>
+    </Modal>
+  </Teleport>
+</template>

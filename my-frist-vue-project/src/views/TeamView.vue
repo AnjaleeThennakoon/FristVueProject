@@ -40,6 +40,7 @@ let showModal = ref(false);
     </p>
 
     <TeamFooter :team="team" />
+
     <Modal :show="showModal" @close="showModal = false">
       Add a new team member.
       <div>Email Address</div>
